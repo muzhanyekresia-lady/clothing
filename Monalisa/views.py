@@ -1,23 +1,37 @@
-from django.shortcuts import render,get_object_or_404,redirect
-from .models import Product,CartItem
+from django.shortcuts import render, redirect, get_object_or_404
+from .models import Product, CartItem
 
 def home(request):
-    query = request.GET.get('q')
     products = Product.objects.all()
+    return render(request, 'shop/home.html', {'products': products})
 
-    if query:
-        products = products.filter(name__icontains=query)
 
-    return render(request, 'home.html', {'products': products})
+def product_detail(request, id):
+    product = Product.objects.get(id=id)
+    return render(request, 'Monalisa/product_detail.html', {'product': product})
 
 
 def add_to_cart(request, id):
     product = get_object_or_404(Product, id=id)
-
     item, created = CartItem.objects.get_or_create(product=product)
-
     if not created:
         item.quantity += 1
     item.save()
-
     return redirect('cart')
+
+
+def cart(request):
+    items = CartItem.objects.all()
+    total = sum(item.total_price() for item in items)
+    return render(request, 'Monalisa/cart.html', {'items': items, 'total': total})
+
+
+def remove_from_cart(request, id):
+    item = get_object_or_404(CartItem, id=id)
+    item.delete()
+    return redirect('cart')
+
+
+def checkout(request):
+    CartItem.objects.all().delete()
+    return render(request, 'Monalisa/checkout.html')

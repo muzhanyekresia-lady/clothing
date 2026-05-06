@@ -1,0 +1,136 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlavorFoundry</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        header {
+            background-color: #3f601d; /* green */
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header p {
+            margin: 5px 0 15px;
+        }
+
+        .cart-btn {
+            background-color: #c89a56; /* gray-orange */
+            border: none;
+            padding: 10px 20px;
+            color: white;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .product-card img {
+            max-width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 10px 0 5px;
+        }
+
+        .price {
+            color: #3f601d;
+            font-weight: bold;
+        }
+
+        .category {
+            font-size: 14px;
+            color: gray;
+        }
+
+        .view-btn {
+            margin-top: 10px;
+            background-color: #c89a56;
+            border: none;
+            padding: 8px 12px;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        footer {
+            background-color: #2e2e2e; /* dark gray */
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Shoprite</h1>
+    <p>All your favorites and more!</p>
+    <button class="cart-btn">View Cart</button>
+    <form method="GET">
+  <input type="text" name="q" placeholder="Search fooditem...">
+  <button type="submit">Search</button>
+</form>
+</header>
+
+<div class="container">
+    <div class="products">
+
+        {% for product in products %}
+        <div class="product-card">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% endif %}
+
+            <div class="product-name">{{ product.name }}</div>
+            <div class="price">${{ product.price }}</div>
+            <div class="category">{{ product.category }}</div>
+
+            <button class="view-btn">View Item</button>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 FlavorFoundry Market</p>
+</footer>
+
+</body>
+</html>
